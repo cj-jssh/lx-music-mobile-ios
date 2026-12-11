@@ -38,6 +38,13 @@
       `publish/version.json` 暂不推进到 `1.9.4.1`：新仓库没有签名
       secrets，Android 产物建立不起来，先推进会让存量 Android 客户端
       检查到新版本后去下 APK 而 404
-- [ ] 3.3 `chore(release): 发布 v1.9.4.1` 提交，经用户确认后推送
-- [ ] 3.4 `release.yml` 触发，5 APK + 1 IPA 发布成功，打
-      `v1.9.4.1` tag
+- [x] 3.3 `chore(release): 发布 v1.9.4.1` 提交并推送（`6a1b557b`）
+- [x] 3.4 `release.yml` 触发（run 48763662213）：iOS job 产出未签名
+      IPA，`Android` job 因新仓库未配 `KEYSTORE_STORE_FILE_BASE64`
+      与 4 个 `KEYSTORE_*` secrets 失败（脚本里 `> app/` 即
+      `app/: Is a directory`），`Release` job 被跳过。IPA 已手工
+      挂到 `v1.9.4.1` Release（md5 `8bbb0d85c656e285a6421f4e1d0f2f6d`）
+- [ ] 3.5 配齐 5 个签名 secrets 后发 `1.9.4.2`：`v1.9.4.1` tag 已存在，
+      `CheckVersion` 会让 1.9.4.1 的推送跳过发布；届时同时把
+      `publish/version.json` 从 `1.9.2.1` 推进到 `1.9.4.2`，补齐
+      5 APK + 1 IPA
