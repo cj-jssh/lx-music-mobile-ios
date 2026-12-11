@@ -1,25 +1,30 @@
 ## 1. 同步上游实质提交
 
-- [ ] 1.1 cherry-pick `e9ae9146`（迁移函数拆分 + `2.1` 迁移），
-      `publish/changeLog.md` 部分取 fork 侧
-- [ ] 1.2 cherry-pick `a9e769fb`（歌词时间标签补零 +
+- [x] 1.1 cherry-pick `e9ae9146`（迁移函数拆分 + `2.1` 迁移），
+      `publish/changeLog.md` 冲突取 fork 侧
+- [x] 1.2 cherry-pick `a9e769fb`（歌词时间标签补零 +
       `lrc-file-parser` `^2.5.0`），保留 fork 版本号与
       `publish/` 内容
-- [ ] 1.3 cherry-pick `514be98f`（kg 搜索子项唯一标识）
-- [ ] 1.4 cherry-pick `dfa893e7`（wy 歌单改用 `eapi/batch`）
-- [ ] 1.5 cherry-pick `5e349763`（`eapiRequest` 支持 cookie）
-- [ ] 1.6 cherry-pick `d0e74cfa`（设置版本 `2.2`）
-- [ ] 1.7 手工升级 `react-native-track-player` fork commit
+- [x] 1.3 cherry-pick `514be98f`（kg 搜索子项唯一标识）
+- [x] 1.4 cherry-pick `dfa893e7`（wy 歌单改用 `eapi/batch`）
+- [x] 1.5 cherry-pick `5e349763`（`eapiRequest` 支持 cookie）
+- [x] 1.6 cherry-pick `d0e74cfa`（设置版本 `2.2`）
+- [x] 1.7 手工升级 `react-native-track-player` fork commit
       `d76fe8f → 755501d`（`package.json` + `package-lock.json`
       依赖行）
-- [ ] 1.8 确认 `1847bd04` 已在 fork 内，无差异残留
-- [ ] 1.9 提交同步变更（版本号不动，保持 `1.9.2.1`）
+- [x] 1.8 确认 `1847bd04` 已在 fork 内，无差异残留
+- [x] 1.9 提交同步变更（版本号保持 `1.9.2.1`，提交 `f8032df8`）
 
 ## 2. 验证
 
-- [ ] 2.1 `npm ci`（干净依赖树）
-- [ ] 2.2 `npm test`、`npm run lint`、`tsc --noEmit` 不新增、
-      `openspec validate --all`
+- [x] 2.1 `npm ci` 干净安装成功（本机 npm 12 默认禁 git 依赖，
+      需 `--allow-git`；改用 `npm@10.9.4 ci` 通过，CI 用 Node 22
+      自带的 npm 10 不受影响）
+- [ ] 2.2 `npm test`：本机红。根因是 Windows 下 vite 8.3.0 不匹配
+      `vitest.config.mjs` 的 `'@/'` 别名（换成 `'@'` 后单文件
+      6 用例通过），与本次改动无关，需 CI 侧确认。`npm run lint`
+      绿；`tsc --noEmit` 22 错，与 `f05c4ea3` 基线逐文件一致（基线
+      文档记的 21 是旧数）；`openspec validate --all` 15 项通过
 - [ ] 2.3 推送后 `ios-verify` 五个 job 全绿
 
 ## 3. 发布提交（同步验证通过后）

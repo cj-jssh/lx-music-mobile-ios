@@ -9,6 +9,7 @@ import { Navigation } from 'react-native-navigation'
 import BackgroundTimer from 'react-native-background-timer'
 import Modal, { type ModalType } from '@/components/common/Modal'
 import { DEFAULT_SETTING, LIST_IDS, storageDataPrefix } from '@/config/constant'
+import { author, name } from '../../package.json'
 
 type TestResult = { id: string, ok: boolean, ms: number, detail?: unknown }
 
@@ -1255,7 +1256,9 @@ const testVersionUpdate = async() => {
     Linking.openURL = original
   }
   assert(opened.length === 2, `expected 2 openURL calls, got ${opened.length}`)
-  const releaseRxp = /github\.com\/[^/]+\/lx-music-mobile\/releases/
+  // 期望值也从 package.json 的 owner/repo 拼，不硬编码仓库名：
+  // 应用侧 URL 就是这么拼的，仓库改名时这条不会再假失败
+  const releaseRxp = new RegExp(`github\\.com/${author.name}/${name}/releases`)
   assert(opened.every(u => releaseRxp.test(u)), `urls not release page: ${opened.join(' ')}`)
   return { opened }
 }
