@@ -1,0 +1,34 @@
+## 1. 同步上游实质提交
+
+- [ ] 1.1 cherry-pick `e9ae9146`（迁移函数拆分 + `2.1` 迁移），
+      `publish/changeLog.md` 部分取 fork 侧
+- [ ] 1.2 cherry-pick `a9e769fb`（歌词时间标签补零 +
+      `lrc-file-parser` `^2.5.0`），保留 fork 版本号与
+      `publish/` 内容
+- [ ] 1.3 cherry-pick `514be98f`（kg 搜索子项唯一标识）
+- [ ] 1.4 cherry-pick `dfa893e7`（wy 歌单改用 `eapi/batch`）
+- [ ] 1.5 cherry-pick `5e349763`（`eapiRequest` 支持 cookie）
+- [ ] 1.6 cherry-pick `d0e74cfa`（设置版本 `2.2`）
+- [ ] 1.7 手工升级 `react-native-track-player` fork commit
+      `d76fe8f → 755501d`（`package.json` + `package-lock.json`
+      依赖行）
+- [ ] 1.8 确认 `1847bd04` 已在 fork 内，无差异残留
+- [ ] 1.9 提交同步变更（版本号不动，保持 `1.9.2.1`）
+
+## 2. 验证
+
+- [ ] 2.1 `npm ci`（干净依赖树）
+- [ ] 2.2 `npm test`、`npm run lint`、`tsc --noEmit` 不新增、
+      `openspec validate --all`
+- [ ] 2.3 推送后 `ios-verify` 五个 job 全绿
+
+## 3. 发布提交（同步验证通过后）
+
+- [ ] 3.1 版本号 `1.9.2.1 → 1.9.4.1`、`versionCode` 81 → 82、
+      pbxproj `MARKETING_VERSION` = `1.9.4`、
+      `CURRENT_PROJECT_VERSION` = 82
+- [ ] 3.2 `publish/version.json` 新增 `1.9.4.1` 条目，
+      `publish/changeLog.md` 与 `CHANGELOG.md` 补段落
+- [ ] 3.3 `chore(release): 发布 v1.9.4.1` 提交，经用户确认后推送
+- [ ] 3.4 `release.yml` 触发，5 APK + 1 IPA 发布成功，打
+      `v1.9.4.1` tag
