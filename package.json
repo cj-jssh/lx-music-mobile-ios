@@ -1,5 +1,5 @@
 {
-  "name": "lx-music-mobile",
+  "name": "lx-music-mobile-ios",
   "version": "1.9.2.1",
   "versionCode": 81,
   "private": true,
@@ -30,14 +30,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wtfdelphia/lx-music-mobile.git"
+    "url": "git+https://github.com/cj-jssh/lx-music-mobile-ios.git"
   },
   "keywords": [
     "music-player",
     "react-native-app"
   ],
   "author": {
-    "name": "wtfdelphia",
+    "name": "cj-jssh",
     "email": "lyswhut@qq.com"
   },
   "contributors": [
@@ -49,9 +49,9 @@
   ],
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/wtfdelphia/lx-music-mobile/issues"
+    "url": "https://github.com/cj-jssh/lx-music-mobile-ios/issues"
   },
-  "homepage": "https://github.com/wtfdelphia/lx-music-mobile#readme",
+  "homepage": "https://github.com/cj-jssh/lx-music-mobile-ios#readme",
   "dependencies": {
     "@craftzdog/react-native-buffer": "^6.1.2",
     "@react-native-async-storage/async-storage": "~2.1.2",

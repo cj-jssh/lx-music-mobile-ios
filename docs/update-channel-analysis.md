@@ -4,6 +4,10 @@
 dev-ios 合并与上游 v1.8.4）。fork 仓库为 `wtfdelphia/lx-music-mobile`
 （remote `origin`），上游为 `lyswhut/lx-music-mobile`（remote `cloud`）。
 
+> 2026-12-11 迁移：fork 已搬到 `cj-jssh/lx-music-mobile-ios`（public），
+> 更新通道与发布流水线随之改指新仓库。下文仍按当时（`wtfdelphia`）记录，
+> 未回改。
+
 本文回答两个问题。第一，fork 的应用内版本更新链路，当前哪些环节有问题，怎么修。
 第二，在「`master` 镜像上游、`main` 手动合并上游并发版」的分支模型下，构建与
 发布流水线要怎么改。

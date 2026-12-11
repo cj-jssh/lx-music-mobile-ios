@@ -41,8 +41,8 @@ fork（Apache 2.0），与上游作者无官方关系，未获上游授权或背
 
 软件下载：
 
-- iOS：本仓库 [GitHub Releases](https://github.com/wtfdelphia/lx-music-mobile/releases)（未签名 IPA），需自行重签安装，方式见下文「iOS 适配状态」
-- Android：本仓库 [GitHub Releases](https://github.com/wtfdelphia/lx-music-mobile/releases)（签名与上游不同，从上游版本覆盖安装需先卸载）
+- iOS：本仓库 [GitHub Releases](https://github.com/cj-jssh/lx-music-mobile-ios/releases)（未签名 IPA），需自行重签安装，方式见下文「iOS 适配状态」
+- Android：本仓库 [GitHub Releases](https://github.com/cj-jssh/lx-music-mobile-ios/releases)（签名与上游不同，从上游版本覆盖安装需先卸载）
 
 使用常见问题请参阅[移动版常见问题](https://lyswhut.github.io/lx-music-doc/mobile/faq)。
 
