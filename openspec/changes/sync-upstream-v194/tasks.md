@@ -25,7 +25,9 @@
       6 用例通过），与本次改动无关，需 CI 侧确认。`npm run lint`
       绿；`tsc --noEmit` 22 错，与 `f05c4ea3` 基线逐文件一致（基线
       文档记的 21 是旧数）；`openspec validate --all` 15 项通过
-- [ ] 2.3 推送后 `ios-verify` 五个 job 全绿
+- [x] 2.3 推送后 `ios-verify` 五个 job 全绿（run 48752443454：首跑两个
+      iOS job 因 macOS 托管 runner 容量不足被取消，`gh run rerun
+      --failed` 后五个 job 全绿）
 
 ## 3. 发布提交（同步验证通过后）
 

@@ -24,7 +24,9 @@
 - [x] 4.2 新 remote 推送 `main` + 全部 tags（`v1.9.2.1` 存在，
       `Build` 的 CheckVersion 按预期跳过发布，首次推送不产出
       Release）
-- [ ] 4.3 GitHub 侧 `ios-verify` 5 个 job 与 `Build` 实跑结果
+- [x] 4.3 GitHub 侧 `ios-verify` 5 个 job 与 `Build` 实跑结果：首跑
+      冒烟 job 在 `version_update_release` 假失败（断言里写死旧仓库
+      名），改为按 `package.json` 拼接后全绿（run 48752443454）
 - [x] 4.4 匿名请求
       `raw.githubusercontent.com/cj-jssh/lx-music-mobile-ios/main/publish/version.json`
       返回 200，内容 `1.9.2.1`
